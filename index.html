@@ -680,7 +680,36 @@ function mostrarResultado(){
   // WhatsApp — incluye enlace al reporte de la consultora (codificado + protegido por PIN)
   const repURL = location.origin + location.pathname + "#r=" + codificar();
   const msg = `Hola, acabo de hacer el Diagnóstico Financiero A&G${state.nombre? " ("+state.nombre+")":""} y obtuve ${r.score}/100. Me gustaría agendar la sesión para revisar mis resultados a detalle.\n\n(Detalle para mi consultora: ${repURL} )`;
-  document.getElementById('waBtn').href = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+ const btnPDF = document.getElementById('waBtn');
+
+document.querySelector('.card.locked').style.display = "none";
+
+document.querySelector('.cta-note').textContent =
+  "Consulta tu diagnóstico completo y guárdalo en PDF.";
+
+btnPDF.className = "btn btn-primary";
+btnPDF.textContent = "Consultar y guardar mi informe en PDF";
+btnPDF.removeAttribute('target');
+btnPDF.href = "#";
+
+btnPDF.onclick = function(event) {
+  event.preventDefault();
+  showScreen(8);
+
+  document.getElementById('pinGate').style.display = "none";
+  document.getElementById('repContent').style.display = "block";
+
+  renderReporte();
+
+  document.querySelector('.rep-tag').textContent =
+    "Tu diagnóstico financiero · A&G Consultoras";
+
+  document.querySelector('.rep-prod').style.display = "none";
+
+  document.querySelector('.rep-print').textContent =
+    "Guardar / imprimir mi informe en PDF";
+};
+
 
   // Guardar la respuesta en la base de datos (Hoja de Google) si está configurada
   if(CONFIG.SHEET_URL){
